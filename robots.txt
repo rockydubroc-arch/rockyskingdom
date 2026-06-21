@@ -1,0 +1,6 @@
+User-agent: *
+Disallow: /saints.html
+Disallow: /saints-basstlake.html
+Disallow: /saints-basslake.html
+Disallow: /saints-revelation.html
+Disallow: /saints-sporrong.html

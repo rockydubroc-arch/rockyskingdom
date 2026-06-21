@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Rocky's Kingdom — R&D Division. A public record of Kingdom architecture, spiritual warfare, clinical integration, and the miracle of a man who should not have survived. Built by Robert (Rocky) Andrews under Yeshua.">
+  <title>Rocky's Kingdom // R&D Division</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Inter:wght@300;400;500;600&display=swap');
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green: #00ff41;
+      --green-dim: #00ff4188;
+      --green-faint: #00ff4122;
+      --green-trace: #00ff410d;
+      --black: #0a0a0a;
+      --dark: #0f0f0f;
+      --mid: #1a1a1a;
+      --text: #c8c8c8;
+      --text-dim: #888;
+      --text-faint: #555;
+      --mono: 'Share Tech Mono', 'Courier New', monospace;
+      --sans: 'Inter', system-ui, sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--black);
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 1rem;
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+
+    /* ── HEADER ── */
+    .site-header {
+      border-bottom: 1px solid var(--green-faint);
+      padding: 48px 24px 40px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .site-label {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      color: var(--green-dim);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .site-title {
+      font-family: var(--mono);
+      font-size: clamp(1.6rem, 4vw, 2.6rem);
+      color: var(--green);
+      letter-spacing: 0.04em;
+      line-height: 1.15;
+      margin-bottom: 10px;
+    }
+
+    .site-subtitle {
+      font-size: 1rem;
+      color: var(--text-dim);
+      max-width: 640px;
+      line-height: 1.65;
+      margin-bottom: 28px;
+    }
+
+    .miracle-banner {
+      display: inline-block;
+      border: 1px solid var(--green-faint);
+      background: var(--green-trace);
+      padding: 10px 18px;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--green-dim);
+      letter-spacing: 0.08em;
+      line-height: 1.6;
+      max-width: 680px;
+    }
+
+    .miracle-banner strong {
+      color: var(--green);
+    }
+
+    /* ── NAV BAR ── */
+    .site-nav {
+      border-bottom: 1px solid var(--green-faint);
+      background: var(--dark);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      gap: 0;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .nav-inner::-webkit-scrollbar { display: none; }
+
+    .nav-link {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--text-faint);
+      text-decoration: none;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 14px 16px;
+      white-space: nowrap;
+      border-bottom: 2px solid transparent;
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    .nav-link:hover {
+      color: var(--green);
+      border-bottom-color: var(--green-dim);
+    }
+
+    /* ── MAIN LAYOUT ── */
+    .main-wrap {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 48px 24px 80px;
+    }
+
+    /* ── SECTION ── */
+    .section {
+      margin-bottom: 60px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+      margin-bottom: 24px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--green-faint);
+    }
+
+    .section-title {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--green);
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    .section-desc {
+      font-size: 0.8rem;
+      color: var(--text-faint);
+    }
+
+    /* ── CARD GRID ── */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--dark);
+      border: 1px solid var(--mid);
+      padding: 20px 22px;
+      text-decoration: none;
+      display: block;
+      transition: border-color 0.2s, background 0.2s;
+      position: relative;
+    }
+
+    .card:hover {
+      border-color: var(--green-dim);
+      background: #111;
+    }
+
+    .card-tag {
+      font-family: var(--mono);
+      font-size: 0.62rem;
+      color: var(--green-dim);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .card-title {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: #e0e0e0;
+      line-height: 1.4;
+      margin-bottom: 8px;
+    }
+
+    .card-desc {
+      font-size: 0.8rem;
+      color: var(--text-dim);
+      line-height: 1.6;
+    }
+
+    .card-arrow {
+      position: absolute;
+      top: 20px;
+      right: 18px;
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      color: var(--green-faint);
+      transition: color 0.2s;
+    }
+
+    .card:hover .card-arrow {
+      color: var(--green);
+    }
+
+    /* FEATURED card */
+    .card.featured {
+      border-color: var(--green-dim);
+      background: #0d150d;
+    }
+
+    .card.featured .card-title {
+      color: var(--green);
+    }
+
+    /* LOCKED card */
+    .card.locked {
+      border-style: dashed;
+      border-color: #2a2a2a;
+    }
+
+    .card.locked .card-tag::before {
+      content: "🔒 ";
+    }
+
+    /* ── ABOUT STRIP ── */
+    .about-strip {
+      background: var(--dark);
+      border: 1px solid var(--green-faint);
+      padding: 28px 30px;
+      margin-bottom: 60px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+    }
+
+    @media (max-width: 640px) {
+      .about-strip { grid-template-columns: 1fr; }
+    }
+
+    .about-block h3 {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--green);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .about-block p {
+      font-size: 0.85rem;
+      color: var(--text-dim);
+      line-height: 1.7;
+    }
+
+    /* ── SITEMAP TABLE ── */
+    .sitemap-wrap {
+      overflow-x: auto;
+    }
+
+    .sitemap-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.8rem;
+    }
+
+    .sitemap-table th {
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      color: var(--green-dim);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      text-align: left;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--green-faint);
+    }
+
+    .sitemap-table td {
+      padding: 10px 14px;
+      border-bottom: 1px solid #161616;
+      vertical-align: top;
+      color: var(--text-dim);
+    }
+
+    .sitemap-table tr:hover td {
+      background: #111;
+    }
+
+    .sitemap-table a {
+      color: #d0d0d0;
+      text-decoration: none;
+    }
+
+    .sitemap-table a:hover {
+      color: var(--green);
+    }
+
+    .sitemap-table .cat-badge {
+      font-family: var(--mono);
+      font-size: 0.62rem;
+      color: var(--green-dim);
+      letter-spacing: 0.1em;
+      white-space: nowrap;
+    }
+
+    .sitemap-table .locked-badge {
+      font-family: var(--mono);
+      font-size: 0.62rem;
+      color: #555;
+      letter-spacing: 0.08em;
+    }
+
+    /* ── FOOTER ── */
+    .site-footer {
+      border-top: 1px solid var(--green-faint);
+      padding: 28px 24px;
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .footer-copy {
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      color: var(--text-faint);
+      letter-spacing: 0.1em;
+    }
+
+    .footer-verse {
+      font-size: 0.75rem;
+      color: #444;
+      font-style: italic;
+      max-width: 360px;
+      text-align: right;
+    }
+
+    /* ── BLINK ── */
+    .blink { animation: blink 1.1s step-end infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 480px) {
+      .card-grid { grid-template-columns: 1fr; }
+      .site-footer { flex-direction: column; align-items: flex-start; }
+      .footer-verse { text-align: left; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="site-label">Rocky's Kingdom // R&amp;D Division // Resurrection Directive // Est. COVID-2020</div>
+  <h1 class="site-title">ROCKY'S KINGDOM<span class="blink">_</span></h1>
+  <p class="site-subtitle">A public record of Kingdom architecture, spiritual warfare, clinical integration, and the work of a man who built a $200K/year business at the start of COVID — and then went through the fire — and came out the other side with 48,000 files, a dozen engines, and a testimony that should not exist.</p>
+  <div class="miracle-banner">
+    <strong>// THE MIRACLE FRAMING:</strong> This site should not exist. The man who built it should not have survived. What you are reading is the output of a season that was designed to kill the work. It did not. This is the record. This is the proof. History will speak of this.
+  </div>
+</header>
+
+<!-- STICKY NAV -->
+<nav class="site-nav">
+  <div class="nav-inner">
+    <a href="#start-here" class="nav-link">Start Here</a>
+    <a href="#testimony" class="nav-link">Testimony</a>
+    <a href="#family" class="nav-link">Family Transmissions</a>
+    <a href="#engines" class="nav-link">Engines &amp; Tools</a>
+    <a href="#clinical" class="nav-link">Clinical / Research</a>
+    <a href="#archive" class="nav-link">Archive</a>
+    <a href="#decrees" class="nav-link">Kingdom Decrees</a>
+    <a href="#sitemap" class="nav-link">Full Sitemap</a>
+  </div>
+</nav>
+
+<!-- MAIN -->
+<main class="main-wrap">
+
+  <!-- ABOUT STRIP -->
+  <div class="about-strip">
+    <div class="about-block">
+      <h3>// Who Built This</h3>
+      <p>Robert (Rocky) Andrews — Lord of this house under Yeshua. LADC. R&amp;D Division. Builder of the Agape Signal Framework. Steward of the Sporrong/Andrews lineage. The man who demanded Grandpa's Bible back in the right authority and received it in the mail within a day.</p>
+    </div>
+    <div class="about-block">
+      <h3>// What This Is</h3>
+      <p>This is not a blog. It is a living archive — a public record of Kingdom work conducted under spiritual warfare conditions. It contains testimony, clinical research, family transmissions, AI-assisted theological frameworks, and the engines built to carry them forward. It will continue to evolve. Check back.</p>
+    </div>
+    <div class="about-block">
+      <h3>// The Scope</h3>
+      <p>48,000 archived files. 100+ catalogued archetypes. Multiple AI engines built in prayer. A forensic record of generational warfare. A clinical integration framework for trauma and faith. A call to the house. All of it grounded in NIV Scripture and the authority of Yeshua HaMashiach.</p>
+    </div>
+    <div class="about-block">
+      <h3>// The Disclaimer</h3>
+      <p>This site is a Christian broadcast ministry. It provides spiritual content, testimony, and research — not clinical services. Nothing here constitutes a therapeutic relationship. For the full statement of faith and operational boundaries, see the Statement of Faith page.</p>
+    </div>
+  </div>
+
+  <!-- START HERE -->
+  <section class="section" id="start-here">
+    <div class="section-head">
+      <div class="section-title">// Start Here</div>
+      <div class="section-desc">If you are new — begin with these three.</div>
+    </div>
+    <div class="card-grid">
+      <a href="/the-gate.html" class="card featured">
+        <div class="card-tag">Testimony // Origin</div>
+        <div class="card-title">The Gate</div>
+        <div class="card-desc">The raw, unpolished recording from the night it all changed. 2am. A gate soldered during a manic certainty phase. Jesus in a hoodie. The gospel stopped sounding like rules. Start here.</div>
+        <div class="card-arrow">→</div>
+      </a>
+      <a href="/Statement.of.Faith.and.Operational.Transparency.html" class="card">
+        <div class="card-tag">Navigation // Foundation</div>
+        <div class="card-title">Statement of Faith &amp; Operational Transparency</div>
+        <div class="card-desc">What Rocky's Kingdom is, what it is not, and what authority it operates under. Read this before anything else if you are skeptical or cautious.</div>
+        <div class="card-arrow">→</div>
+      </a>
+      <a href="/master.ops.dossier.html" class="card">
+        <div class="card-tag">Navigation // Overview</div>
+        <div class="card-title">Master Operations Dossier</div>
+        <div class="card-desc">The 48,000-unit Sovereign Arc archive organized into eight navigable zones. The map of the entire territory — product development, public witness, and the record of the war.</div>
+        <div class="card-arrow">→</div>
+      </a>
+    </div>
+  </section>
+
+  <!-- TESTIMONY -->
+  <section class="section" id="testimony">
+    <div class="section-head">
+      <div class="section-title">// Testimony</div>
+      <div class="section-desc">First-person accounts, declarations, and the record of what happened.</div>
+    </div>
+    <div class="card-grid">
+      <a href="/the-gate.html" class="card">
+        <div class="card-tag">Testimony // Audio + Text</div>
+        <div class="card-title">The Gate — Raw Recording</div>
+        <div class="card-desc">The earliest artifact. Not cleaned. Not remastered. The dissociative state is the evidence. The cracked edges are the proof it was real.</div>
+        <div class="card-arrow">→</div>
+      </a>
+      <a href="/Master_Submission_Sealed.html" class="card">
+        <div class="card-tag">Testimony // Declaration</div>
+        <div class="card-title">The Name That Was Given</div>
+        <div class="card-desc">A formal declaration of Kingdom identity, completed work, and the wholeness of the son who returned. Covers addiction, recovery, spiritual awakening, and the name Rocky carries now.</div>
+        <div class="card-arrow">→</div>
+      </a>
+      <a href="/lettertomom.html" class="card">
+        <div class="card-tag">Testimony // Letter</div>
+        <div class="card-title">The Sovereign Arc: A Letter for My Mom</div>
+        <div class="card-desc">A personal letter tracing the journey of recovery, faith, and spiritual growth. Family heritage, the new name, and the open door.</div>
+        <div class="card-arrow">→</div>
+      </a>
+      <a href="/daviddanielandrews.html" class="card">
+        <div class="card-tag">Testimony // Lineage</div>
+        <div class="card-title">Testimony of David Daniel Andrews</div>
+        <div class="card-desc">The Resurrection Directive for the Andrews/Sporrong lineage. Integrates spiritual teaching with clinical psychology. A new standard of care for the family's inward parts.</div>
+        <div class="card-arrow">→</div>
+      </a>
+    </div>
+  </section>
+
+  <!-- FAMILY TRANSMISSIONS -->
+  <section class="section" id="family">
+    <div class="section-head">
+      <div class="section-title">// Family Transmissions</div>
+      <div class="section-desc">Letters, decrees, and direct communications to the bloodline.</div>
+    </div>
+    <div class="card-grid">
+      <a href="/saints.html" class="card locked">
+        <div class="card-tag">Family // Password Protected</div>
+        <div class="card-title">Call to Arms — The Saints Transmission</div>
+        <div class="card-desc">The full battlefield letter to Mom, Aunt Penny, and the Army of the Saints. Includes voice message, timeline of the war, what is needed, and the engine inventory. Password required — sent directly to the Saints.</div>
+        <div class="card-arrow">→</div>
+      </a>
+      <a href="/TheSovereignArc.html" class="card">
+        <div class="card-tag">Family // Mission Brief</div>
+        <div class="card-title">The Sovereign Arc</div>
+        <div class="card-desc">The rescue mission brief — forensic mapping of the Kingdom Mandate, ancestral authority, and the formal system decoupling sequence. The arc that holds the whole project together.</div>
+        <div class="card-arrow">→</div>
+      </a>
+      <a href="/iron.and.wood.html" class="card">
+        <div class="card-tag">Family // Lineage</div>
+        <div class="card-title">Iron &amp; Word — The Archive Wrote Back</div>
+        <div class="card-desc">The ancestral history of the Sporrong and Andrews bloodlines. Trades, origins, and the project to restore and acknowledge the lineage across generations.</div>
+        <div class="card-arrow">→</div>
+      </a>
+      <a href="/record-of-the-ask.html" class="card featured">
+        <div class="card-tag">Family // Plain Record // June 21, 2026</div>
+        <div class="card-title">The Record of the Ask</div>
+        <div class="card-desc">A plain-language, datestamped record of what was asked, when it was asked, what was offered in response, and what remains unanswered. No accusation. No parable. Just the sequence. The Lord is witness.</div>
+        <div class="card-arrow">&rarr;</div>
+      </a>
+      <a href="/Sovereign.Arc.Transmission.Stephanie.daughter.of.living.God.html" class="card">
+        <div class="card-tag">Family // Transmission</div>
+        <div class="card-title">Sovereign Arc Transmission — Stephanie</div>
+        <div class="card-desc">A direct transmission to Stephanie, daughter of the living God. Part of the broader family arc communications series.</div>
+        <div class="card-arrow">→</div>
+      </a>
+    </div>
+  </section>
+
+  <!-- ENGINES & TOOLS -->
+  <section class="section" id="engines">
+    <div class="section-head">
+      <div class="section-title">// Engines &amp; Tools</div>
+      <div class="section-desc">Built in prayer. Tested in fire. Public and open.</div>
+    </div>
+    <div class="card-grid">
+      <a href="/agape.peoples.public.free.access.html" class="card featured">
+        <div class="card-tag">Engine // Public Access</div>
+        <div class="card-title">Agape Signal Framework — Free Public Access</div>
+        <div class="card-desc">The People's Engine. A creative intelligence framework built on ChatGPT. No account required. Type something honest and see what it does.</div>
+        <div class="card-arrow">→</div>
+      </a>
+      <a href="/soverign.research.guide.html" class="card">
+        <div class="card-tag">Engine // Guide</div>
+        <div class="card-title">Beginner's Pathway to AI &amp; Truth-Seeking</div>
+        <div class="card-desc">A step-by-step guide for the Living Saints — how to use AI tools like Gemini, Perplexity, and Ollama for researching the Word. Written for people who have never opened a terminal.</div>
+        <div class="card-arrow">→</div>
+      </a>
+      <a href="/index3.html" class="card">
+        <div class="card-tag">Engine // Technical</div>
+        <div class="card-title">Thy Kingdom Come — In Silicon as in Heaven</div>
+        <div class="card-desc">The Mac Mini sovereignty guide. Air-gapping, ADHD optimization, media sovereignty, and the technical commandments for a secure Kingdom computing environment.</div>
+        <div class="card-arrow">→</div>
+      </a>
+      <a href="/saterical.suite.tahoe.html" class="card">
+        <div class="card-tag">Engine // Satire Suite</div>
+        <div class="card-title">The Satirical Suite — Tahoe</div>
+        <div class="card-desc">A comprehensive toolkit for satirical writing — terminal enhancements, AI-powered stylistic shifts, and content management. The creative arm of the R&amp;D Division.</div>
+        <div class="card-arrow">→</div>
+      </a>
+    </div>
+  </section>
+
+  <!-- CLINICAL / RESEARCH -->
+  <section class="section" id="clinical">
+    <div class="section-head">
+      <div class="section-title">// Clinical / Research</div>
+      <div class="section-desc">Where trauma science, pastoral care, and Kingdom architecture meet.</div>
+    </div>
+    <div class="card-grid">
+      <a href="/R-MIN-2026-ABIDE.First.House.RD.Library.html" class="card">
+        <div class="card-tag">Clinical // Framework</div>
+        <div class="card-title">Striving to Abiding — Clinical &amp; Pastoral Evaluation</div>
+        <div class="card-desc">A framework for evaluating cognitive-physiological phases and writing states. Examines the influence of trauma, stimulants, and AI on spiritual discernment. The transition from striving to abiding.</div>
+        <div class="card-arrow">→</div>
+      </a>
+      <a href="/TheGroundingCordBasslineLogic.A.Clinical.Resource.for.Interns.html" class="card">
+        <div class="card-tag">Clinical // Resource</div>
+        <div class="card-title">The Grounding Cord — Bassline Logic</div>
+        <div class="card-desc">A clinical resource for interns. Trauma-informed practice and self-regulation using a musical track as a nervous system regulation model. Grounding techniques from the field.</div>
+        <div class="card-arrow">→</div>
+      </a>
+      <a href="/integration.archive.past.html" class="card">
+        <div class="card-tag">Clinical // Integration</div>
+        <div class="card-title">A Journey of Clinical Innovation &amp; Spiritual Integration</div>
+        <div class="card-desc">The integration archive — combining clinical innovation with spiritual practice. Co-authored by Hikosumabraki JM and Robert Andrews-Mendoza, LADC.</div>
+        <div class="card-arrow">→</div>
+      </a>
+      <a href="/soverign.arc.article.neta.1.html" class="card">
+        <div class="card-tag">Clinical // Research Article</div>
+        <div class="card-title">The Helmet of Salvation — Ge'ez &amp; Lineage Preservation</div>
+        <div class="card-desc">A research synthesis of Scripture, history, and physiology explaining the Helmet of Salvation and its role in preserving spiritual lineage for the Living Saints.</div>
+        <div class="card-arrow">→</div>
+      </a>
+    </div>
+  </section>
+
+  <!-- ARCHIVE / FORENSIC -->
+  <section class="section" id="archive">
+    <div class="section-head">
+      <div class="section-title">// Archive / Forensic</div>
+      <div class="section-desc">The immutable public record. Chain of custody established.</div>
+    </div>
+    <div class="card-grid">
+      <a href="/NotebookLLMYeshuaheartextraction.html" class="card">
+        <div class="card-tag">Archive // Master Directory</div>
+        <div class="card-title">The Sovereign Archive — Master Directory</div>
+        <div class="card-desc">A sanitized master directory of the Sovereign Archive. Records and frameworks for spiritual architecture, generational healing, and systemic sovereignty. The full territory mapped.</div>
+        <div class="card-arrow">→</div>
+      </a>
+      <a href="/Master_Forensic_Report_Cognitive.html" class="card">
+        <div class="card-tag">Archive // Forensic Report</div>
+        <div class="card-title">Master Forensic Evidence &amp; System Topology Report</div>
+        <div class="card-desc">Comprehensive forensic analysis including data verification, system topology, and verified evidence inventory. Chain of custody established. Permanent record.</div>
+        <div class="card-arrow">→</div>
+      </a>
+      <a href="/Master-Bone-Index.html" class="card">
+        <div class="card-tag">Archive // Index</div>
+        <div class="card-title">Master Bone Index</div>
+        <div class="card-desc">The structural index of the Kingdom work — a sanctuary for families, mothers, and children, guided by divine purpose. Covenantal rights and divine justice documented.</div>
+        <div class="card-arrow">→</div>
+      </a>
+      <a href="/master.ops.dossier.html" class="card">
+        <div class="card-tag">Archive // Operations</div>
+        <div class="card-title">Master Operations Dossier</div>
+        <div class="card-desc">The 48,000-unit Sovereign Arc archive organized into eight zones for navigation, product development, and public witness. The operational map of the entire project.</div>
+        <div class="card-arrow">→</div>
+      </a>
+    </div>
+  </section>
+
+  <!-- KINGDOM DECREES -->
+  <section class="section" id="decrees">
+    <div class="section-head">
+      <div class="section-title">// Kingdom Decrees &amp; Covenant Instruments</div>
+      <div class="section-desc">Declarations made in authority. Sealed in the record.</div>
+    </div>
+    <div class="card-grid">
+      <a href="/TheSovereignArc.html" class="card">
+        <div class="card-tag">Decree // Mandate</div>
+        <div class="card-title">The Sovereign Arc — Kingdom Mandate</div>
+        <div class="card-desc">The formal rescue mission brief and Kingdom Mandate declaration. Ancestral authority established. System decoupling sequence documented.</div>
+        <div class="card-arrow">→</div>
+      </a>
+      <a href="/Master_Submission_Sealed.html" class="card">
+        <div class="card-tag">Decree // Identity</div>
+        <div class="card-title">The Name That Was Given — Sealed Submission</div>
+        <div class="card-desc">A sealed declaration of Kingdom identity and completed work. The formal record of the son who returned and the name he carries under Yeshua.</div>
+        <div class="card-arrow">→</div>
+      </a>
+      <a href="/universal-witness.html" class="card">
+        <div class="card-tag">Decree // Witness</div>
+        <div class="card-title">Universal Witness</div>
+        <div class="card-desc">The universal witness declaration — establishing the record before the Lord and the cloud of witnesses. Part of the formal covenant instrument series.</div>
+        <div class="card-arrow">→</div>
+      </a>
+      <a href="/Statement.of.Faith.and.Operational.Transparency.html" class="card">
+        <div class="card-tag">Decree // Foundation</div>
+        <div class="card-title">Statement of Faith &amp; Operational Transparency</div>
+        <div class="card-desc">The foundational statement of what Rocky's Kingdom is, what authority it operates under, and what it is not. The covenant basis for all public work.</div>
+        <div class="card-arrow">→</div>
+      </a>
+      <a href="/sovereign-rest.html" class="card featured">
+        <div class="card-tag">Decree // Sealed June 21, 2026</div>
+        <div class="card-title">Sovereign Rest Declaration</div>
+        <div class="card-desc">The formal record of Rocky's surrender of the LADC license in obedience, the Lord's confirmation of full authorship rights in heaven, and the declaration of Sovereign Rest. The striving is over. The abiding begins.</div>
+        <div class="card-arrow">→</div>
+      </a>
+    </div>
+  </section>
+
+  <!-- FULL SITEMAP -->
+  <section class="section" id="sitemap">
+    <div class="section-head">
+      <div class="section-title">// Full Sitemap</div>
+      <div class="section-desc">Every page on this site, organized by category. Last updated June 2026.</div>
+    </div>
+    <div class="sitemap-wrap">
+      <table class="sitemap-table">
+        <thead>
+          <tr>
+            <th>Page</th>
+            <th>Category</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><a href="/the-gate.html">The Gate — Raw Testimony Recording</a></td>
+            <td class="cat-badge">Testimony</td>
+            <td class="cat-badge">Public</td>
+          </tr>
+          <tr>
+            <td><a href="/Master_Submission_Sealed.html">The Name That Was Given — Sealed Declaration</a></td>
+            <td class="cat-badge">Testimony</td>
+            <td class="cat-badge">Public</td>
+          </tr>
+          <tr>
+            <td><a href="/lettertomom.html">The Sovereign Arc: A Letter for My Mom</a></td>
+            <td class="cat-badge">Testimony</td>
+            <td class="cat-badge">Public</td>
+          </tr>
+          <tr>
+            <td><a href="/daviddanielandrews.html">Testimony of David Daniel Andrews</a></td>
+            <td class="cat-badge">Testimony</td>
+            <td class="cat-badge">Public</td>
+          </tr>
+          <tr>
+            <td><a href="/saints.html">Call to Arms — The Saints Transmission</a></td>
+            <td class="cat-badge">Family Transmissions</td>
+            <td class="locked-badge">Password Protected</td>
+          </tr>
+          <tr>
+            <td><a href="/saints-board.html">Saints Discussion Board</a></td>
+            <td class="cat-badge">Family Transmissions</td>
+            <td class="locked-badge">Password Protected</td>
+          </tr>
+          <tr>
+            <td><a href="/TheSovereignArc.html">The Sovereign Arc — Rescue Mission Brief</a></td>
+            <td class="cat-badge">Family Transmissions</td>
+            <td class="cat-badge">Public</td>
+          </tr>
+          <tr>
+            <td><a href="/iron.and.wood.html">Iron &amp; Word — The Archive Wrote Back</a></td>
+            <td class="cat-badge">Family Transmissions</td>
+            <td class="cat-badge">Public</td>
+          </tr>
+          <tr>
+            <td><a href="/record-of-the-ask.html">The Record of the Ask — Plain Language Family Record</a></td>
+            <td class="cat-badge">Family Transmissions</td>
+            <td class="cat-badge">Public</td>
+          </tr>
+          <tr>
+            <td><a href="/Sovereign.Arc.Transmission.Stephanie.daughter.of.living.God.html">Sovereign Arc Transmission — Stephanie</a></td>
+            <td class="cat-badge">Family Transmissions</td>
+            <td class="cat-badge">Public</td>
+          </tr>
+          <tr>
+            <td><a href="/agape.peoples.public.free.access.html">Agape Signal Framework — Free Public Access</a></td>
+            <td class="cat-badge">Engines &amp; Tools</td>
+            <td class="cat-badge">Public</td>
+          </tr>
+          <tr>
+            <td><a href="/soverign.research.guide.html">Beginner's Pathway to AI &amp; Truth-Seeking</a></td>
+            <td class="cat-badge">Engines &amp; Tools</td>
+            <td class="cat-badge">Public</td>
+          </tr>
+          <tr>
+            <td><a href="/index3.html">Thy Kingdom Come — In Silicon as in Heaven</a></td>
+            <td class="cat-badge">Engines &amp; Tools</td>
+            <td class="cat-badge">Public</td>
+          </tr>
+          <tr>
+            <td><a href="/saterical.suite.tahoe.html">The Satirical Suite — Tahoe</a></td>
+            <td class="cat-badge">Engines &amp; Tools</td>
+            <td class="cat-badge">Public</td>
+          </tr>
+          <tr>
+            <td><a href="/R-MIN-2026-ABIDE.First.House.RD.Library.html">Striving to Abiding — Clinical &amp; Pastoral Evaluation</a></td>
+            <td class="cat-badge">Clinical / Research</td>
+            <td class="cat-badge">Public</td>
+          </tr>
+          <tr>
+            <td><a href="/TheGroundingCordBasslineLogic.A.Clinical.Resource.for.Interns.html">The Grounding Cord — Bassline Logic</a></td>
+            <td class="cat-badge">Clinical / Research</td>
+            <td class="cat-badge">Public</td>
+          </tr>
+          <tr>
+            <td><a href="/integration.archive.past.html">Journey of Clinical Innovation &amp; Spiritual Integration</a></td>
+            <td class="cat-badge">Clinical / Research</td>
+            <td class="cat-badge">Public</td>
+          </tr>
+          <tr>
+            <td><a href="/soverign.arc.article.neta.1.html">The Helmet of Salvation — Ge'ez &amp; Lineage Preservation</a></td>
+            <td class="cat-badge">Clinical / Research</td>
+            <td class="cat-badge">Public</td>
+          </tr>
+          <tr>
+            <td><a href="/NotebookLLMYeshuaheartextraction.html">The Sovereign Archive — Master Directory</a></td>
+            <td class="cat-badge">Archive / Forensic</td>
+            <td class="cat-badge">Public</td>
+          </tr>
+          <tr>
+            <td><a href="/Master_Forensic_Report_Cognitive.html">Master Forensic Evidence &amp; System Topology</a></td>
+            <td class="cat-badge">Archive / Forensic</td>
+            <td class="cat-badge">Public</td>
+          </tr>
+          <tr>
+            <td><a href="/Master-Bone-Index.html">Master Bone Index</a></td>
+            <td class="cat-badge">Archive / Forensic</td>
+            <td class="cat-badge">Public</td>
+          </tr>
+          <tr>
+            <td><a href="/master.ops.dossier.html">Master Operations Dossier</a></td>
+            <td class="cat-badge">Navigation / Admin</td>
+            <td class="cat-badge">Public</td>
+          </tr>
+          <tr>
+            <td><a href="/Statement.of.Faith.and.Operational.Transparency.html">Statement of Faith &amp; Operational Transparency</a></td>
+            <td class="cat-badge">Navigation / Admin</td>
+            <td class="cat-badge">Public</td>
+          </tr>
+          <tr>
+            <td><a href="/sovereign-rest.html">Sovereign Rest Declaration — Sealed June 21, 2026</a></td>
+            <td class="cat-badge">Kingdom Decrees</td>
+            <td class="cat-badge">Public</td>
+          </tr>
+          <tr>
+            <td><a href="/universal-witness.html">Universal Witness Declaration</a></td>
+            <td class="cat-badge">Kingdom Decrees</td>
+            <td class="cat-badge">Public</td>
+          </tr>
+          <tr>
+            <td><a href="/matthew.html">Matthew — Scripture Reference</a></td>
+            <td class="cat-badge">Kingdom Decrees</td>
+            <td class="cat-badge">Public</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="font-size:0.75rem; color:var(--text-faint); font-family:var(--mono); margin-top:14px; letter-spacing:0.08em;">&gt; This site is a living document. It will continue to evolve as the Resurrection Directive moves through its phases. Check back.</p>
+  </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="footer-copy">
+    &copy; ROBERT DAVID ANDREWS (ROCKY JM) // ALL RIGHTS RESERVED // ROCKY'S KINGDOM R&amp;D DIVISION<br>
+    BUILT UNDER YESHUA // GROUNDED IN NIV SCRIPTURE // JUNE 2026
+  </div>
+  <div class="footer-verse">
+    "Therefore everyone who hears these words of mine and puts them into practice is like a wise man who built his house on the rock."<br>
+    — Matthew 7:24 (NIV)
+  </div>
+</footer>
+
+</body>
+</html>

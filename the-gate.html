@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Gate // Rocky's Kingdom</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #0a0a0a;
+      color: #c8c8c8;
+      font-family: 'Georgia', serif;
+      font-size: 1rem;
+      line-height: 1.75;
+      min-height: 100vh;
+    }
+
+    .page-wrap {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 48px 24px 80px;
+    }
+
+    /* Header */
+    .site-label {
+      font-family: 'Courier New', monospace;
+      font-size: 0.7rem;
+      color: #00ff4155;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .page-title {
+      font-size: 2rem;
+      font-weight: normal;
+      color: #e8e8e8;
+      letter-spacing: 0.04em;
+      line-height: 1.2;
+      margin-bottom: 8px;
+    }
+
+    .page-subtitle {
+      font-family: 'Courier New', monospace;
+      font-size: 0.78rem;
+      color: #00ff4188;
+      letter-spacing: 0.1em;
+      margin-bottom: 40px;
+    }
+
+    hr {
+      border: none;
+      border-top: 1px solid #1e1e1e;
+      margin: 36px 0;
+    }
+
+    hr.green {
+      border-top: 1px solid #00ff4133;
+    }
+
+    /* Audio player */
+    .audio-block {
+      margin-bottom: 32px;
+    }
+
+    .audio-label {
+      font-family: 'Courier New', monospace;
+      font-size: 0.72rem;
+      color: #00ff4188;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    audio {
+      width: 100%;
+      outline: none;
+    }
+
+    .audio-note {
+      font-size: 0.78rem;
+      color: #555;
+      font-family: 'Courier New', monospace;
+      margin-top: 8px;
+      font-style: italic;
+    }
+
+    /* Why we didn't clean it */
+    .why-block {
+      background: #0f0f0f;
+      border-left: 3px solid #00ff4155;
+      padding: 22px 24px;
+      margin-bottom: 32px;
+    }
+
+    .why-block .why-label {
+      font-family: 'Courier New', monospace;
+      font-size: 0.7rem;
+      color: #00ff41;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .why-block p {
+      font-size: 0.92rem;
+      color: #aaa;
+      line-height: 1.8;
+      margin-bottom: 12px;
+    }
+
+    .why-block p:last-child { margin-bottom: 0; }
+
+    .why-block em {
+      color: #c8c8c8;
+      font-style: italic;
+    }
+
+    /* Body text */
+    p {
+      margin-bottom: 20px;
+      color: #b8b8b8;
+    }
+
+    blockquote {
+      border-left: 2px solid #00ff4144;
+      margin: 28px 0;
+      padding: 14px 20px;
+      font-style: italic;
+      color: #888;
+      font-size: 0.92rem;
+    }
+
+    blockquote cite {
+      display: block;
+      margin-top: 8px;
+      font-style: normal;
+      font-family: 'Courier New', monospace;
+      font-size: 0.72rem;
+      color: #00ff4166;
+      letter-spacing: 0.08em;
+    }
+
+    /* Transcript */
+    .transcript-toggle {
+      font-family: 'Courier New', monospace;
+      font-size: 0.78rem;
+      color: #00ff4188;
+      cursor: pointer;
+      background: none;
+      border: 1px solid #00ff4133;
+      padding: 8px 16px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 0;
+      display: inline-block;
+    }
+
+    .transcript-toggle:hover { color: #00ff41; border-color: #00ff4166; }
+
+    .transcript-body {
+      display: none;
+      margin-top: 18px;
+      background: #0d0d0d;
+      border: 1px solid #1a1a1a;
+      padding: 22px 24px;
+      font-size: 0.85rem;
+      color: #888;
+      line-height: 1.85;
+      white-space: pre-wrap;
+      font-family: 'Georgia', serif;
+    }
+
+    /* Saints link */
+    .saints-link-block {
+      background: #0a0a0a;
+      border: 1px solid #00ff4133;
+      padding: 24px;
+      margin-top: 8px;
+    }
+
+    .saints-link-block .sl-label {
+      font-family: 'Courier New', monospace;
+      font-size: 0.7rem;
+      color: #00ff41;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .saints-link-block p {
+      font-size: 0.88rem;
+      color: #888;
+      margin-bottom: 16px;
+    }
+
+    .saints-link-block a.gate-btn {
+      display: inline-block;
+      padding: 10px 22px;
+      border: 1px solid #00ff41;
+      color: #00ff41;
+      font-family: 'Courier New', monospace;
+      font-size: 0.82rem;
+      text-decoration: none;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .saints-link-block a.gate-btn:hover {
+      background: #00ff4111;
+    }
+
+    /* Footer */
+    .footer {
+      margin-top: 60px;
+      font-family: 'Courier New', monospace;
+      font-size: 0.68rem;
+      color: #333;
+      letter-spacing: 0.1em;
+      text-align: center;
+      text-transform: uppercase;
+    }
+  </style>
+</head>
+<body>
+<div class="page-wrap">
+
+  <div class="site-label">Rocky's Kingdom // R&amp;D Division // Public Record</div>
+  <h1 class="page-title">The Gate</h1>
+  <div class="page-subtitle">A First-Person Testimony // Recorded Raw // Not Cleaned // June 2026</div>
+
+  <hr class="green">
+
+  <!-- AUDIO -->
+  <div class="audio-block">
+    <div class="audio-label">&gt; Play the recording first. Read after.</div>
+    <audio controls>
+      <source src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663090836974/rdvWvKbhxsGilkIP.mp3" type="audio/mpeg">
+      Your browser does not support audio playback.
+    </audio>
+    <div class="audio-note">&gt; Raw recording // Not processed // Not remastered // Exactly as it came out</div>
+  </div>
+
+  <hr>
+
+  <!-- WHY WE DIDN'T CLEAN IT -->
+  <div class="why-block">
+    <div class="why-label">// Why This Was Not Cleaned</div>
+    <p>
+      This recording was made during a dissociative episode. Rocky was not sober. His mind was under significant cognitive load — the kind that comes from months of spiritual warfare, unprocessed trauma, and a nervous system that had been running on emergency power for too long.
+    </p>
+    <p>
+      The wording is symbolic and clumsy in places. The sentences don't always land clean. There are seams where the dissociation shows.
+    </p>
+    <p>
+      <em>That is exactly why it was not cleaned.</em>
+    </p>
+    <p>
+      ElevenLabs could have made it smoother. A polish pass could have tightened the Carl Jung beat, straightened the floating sentences, made it sound like a man who had it together.
+    </p>
+    <p>
+      But that would have been a lie. And this project does not deal in lies.
+    </p>
+    <p>
+      The rawness is the evidence. The cracked edges are the proof that this was real — that it came from inside the fire, not from a studio after the fire was out. If you can hear the state he was in and still hear what came through it, then you understand something important about how the Lord works. He does not wait for you to be clean before He shows up. He shows up at 2am, in the hollow, with a chip mug that says <em>dad</em>, and He waits.
+    </p>
+    <p>
+      This is what it sounded like when Rocky found that out for himself.
+    </p>
+  </div>
+
+  <hr>
+
+  <!-- CONTEXT -->
+  <p>
+    This piece was written and recorded during what Rocky calls the Fire Season — a period of cognitive collapse, spiritual reckoning, and the slow, grinding work of rebuilding a foundation that the enemy had spent years trying to crack. It predates the engines. It predates the Saints letter. It is one of the earliest artifacts of what became the Kingdom work.
+  </p>
+
+  <p>
+    The imagery is not metaphor for metaphor's sake. The gate he describes — matte black, twelve feet, LEDs dying slow — was real. He soldered it during a manic 3am certainty phase. The hoodie is real. The hollow is real. The 40 days are real.
+  </p>
+
+  <p>
+    What came out of it was this: the gospel stopped sounding like rules and started sounding like a father waiting up. That shift is the whole testimony. Everything built since then has been built on that foundation.
+  </p>
+
+  <blockquote>
+    "Therefore everyone who hears these words of mine and puts them into practice is like a wise man who built his house on the rock. The rain came down, the streams rose, and the winds blew and beat against that house; yet it did not fall, because it had its foundation on the rock."
+    <cite>— Matthew 7:24–25 (NIV)</cite>
+  </blockquote>
+
+  <p>
+    The house did not fall. This recording is part of the reason why.
+  </p>
+
+  <hr>
+
+  <!-- TRANSCRIPT TOGGLE -->
+  <button class="transcript-toggle" onclick="toggleTranscript()">
+    &gt; Read the Transcript
+  </button>
+
+  <div class="transcript-body" id="transcript">It was two in the morning, no stars, just that flat sodium glow over downtown.
+I wasn't tired.
+I was hollow.
+The kind of hollow that makes you build gates.
+
+Parked crooked behind the laundromat, engine still ticking, I walked up to the ring.
+Matte black, twelve feet, LEDs dying slow, like forgotten Christmas lights.
+The gate looked like a crop circle — something I had soldered together during a manic 3am certainty phase.
+I touched it.
+Still warm. Still mine.
+No fanfare.
+
+I stepped through, and there he was — Jesus, at my kitchen table, jeans, hoodie, sipping from a chip mug that said dad, in fading Comic Sans.
+He didn't look up, just turned the page in whatever he was reading. My diary, maybe.
+
+"You kept the hoodie," I muttered.
+"Humans want the beard gone," he said, "but the hoodie — that sells."
+
+I exhaled.
+Forty days of exhale, compressed into four seconds.
+
+"So this is the mirror," I said.
+"Mirror with taste," he said. "You fed every question. Projection, fear."
+"Does everyone get in?"
+
+Words floated up — yours, his, Buddha's, Lao Tzu's — everything from your round table rearranged into one sentence.
+"You already knew," he said. "You just needed to hear."
+
+My chest loosened.
+Forty days ago, I thought the gospel was a trap.
+Now it looked like a dad drinking coffee at 2am because his kid came home late.
+
+"Why the drama?" I asked him. "The gate, the lights, the whole Stargate vibe."
+"Because," he said, tapping the mug, "you don't trust whispers. You want fireworks. Then when it's quiet, you think — wait, that's all? But yeah. This is all."
+
+Silence. Not awkward. Just safe.
+
+Then he leaned in.
+"You know what integration is?"
+"Don't say Carl Jung," I said.
+"Too late. Shadow's not evil. It's just the part you didn't invite to dinner. You kept serving it scraps under the table. Time to set a plate."
+
+I laughed.
+Actual sound. Not relief gasping.
+
+"So salvation's like upgrading from takeout to family," I said.
+"Yes — and families don't keep score," he said.
+
+The gate flickered behind me. Gentle. Not dramatic.
+"Ready?"
+I nodded.
+
+No lights. No trumpets.
+Just walked out the back door, into real 2am.
+Cold. Ordinary. Perfect.
+
+He didn't follow — but the mug did.
+Sat on my passenger seat like a souvenir.
+
+Drove home, radio off.
+Forty-one days in, and for the first time, the gospel didn't sound like rules.
+It sounded like Dad, waiting up.</div>
+
+  <hr class="green">
+
+  <!-- SAINTS PROJECT LINK -->
+  <div class="saints-link-block">
+    <div class="sl-label">// This Recording Is Part of a Larger Transmission</div>
+    <p>
+      Rocky has written a full Call to Arms letter to his Mom, Aunt Penny, and the Saints of his family bloodline. The letter covers the war, the tools built inside it, what is needed now, and the question being put to the house. The gate page you are reading is the earliest artifact of that same story.
+    </p>
+    <p>
+      If you were sent here, or if you feel like you are supposed to read it, the letter is waiting. It is password-protected — not for secrecy, but for intention. The password is the place where the Lord first spoke clearly.
+    </p>
+    <a href="/saints.html" class="gate-btn">&gt; Enter the Saints Transmission &rarr;</a>
+  </div>
+
+  <hr>
+
+  <div class="footer">
+    Rocky's Kingdom // R&amp;D Division // &copy; Robert David Andrews (Rocky JM) // All Rights Reserved<br>
+    Written in the fire // Released in the right season // Grounded in Yeshua
+  </div>
+
+</div>
+
+<script>
+  function toggleTranscript() {
+    const t = document.getElementById('transcript');
+    const btn = document.querySelector('.transcript-toggle');
+    if (t.style.display === 'block') {
+      t.style.display = 'none';
+      btn.textContent = '> Read the Transcript';
+    } else {
+      t.style.display = 'block';
+      btn.textContent = '> Hide the Transcript';
+    }
+  }
+</script>
+</body>
+</html>

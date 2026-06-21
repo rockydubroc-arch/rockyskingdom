@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Testimony in Sound — The complete discography of Hikosumobaraki (Robert Rocky Andrews). Albums, singles, and EPs released through DistroKid across all major platforms. Each track is testimony. Each album is a chapter of the fire.">
+  <title>Testimony in Sound // Rocky's Kingdom</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Inter:wght@300;400;500;600&display=swap');
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green: #1db954;
+      --green-dim: #1db95488;
+      --green-faint: #1db95422;
+      --green-trace: #1db9540d;
+      --black: #090909;
+      --dark: #0f0f0f;
+      --mid: #181818;
+      --text: #c8c8c8;
+      --text-dim: #888;
+      --text-faint: #484848;
+      --mono: 'Share Tech Mono', 'Courier New', monospace;
+      --sans: 'Inter', system-ui, sans-serif;
+    }
+
+    body {
+      background: var(--black);
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 1rem;
+      line-height: 1.75;
+      min-height: 100vh;
+    }
+
+    .page-wrap {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 60px 24px 100px;
+    }
+
+    /* ── HEADER ── */
+    .doc-label {
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      color: var(--green-dim);
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-family: var(--mono);
+      font-size: clamp(1.6rem, 4vw, 2.4rem);
+      color: var(--green);
+      letter-spacing: 0.04em;
+      line-height: 1.15;
+      margin-bottom: 10px;
+    }
+
+    .doc-subtitle {
+      font-size: 0.95rem;
+      color: var(--text-dim);
+      max-width: 620px;
+      line-height: 1.7;
+      margin-bottom: 14px;
+    }
+
+    .artist-handle {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--text-faint);
+      letter-spacing: 0.12em;
+      margin-bottom: 40px;
+    }
+
+    .artist-handle a {
+      color: var(--green-dim);
+      text-decoration: none;
+    }
+
+    .artist-handle a:hover { color: var(--green); }
+
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      margin: 36px 0;
+    }
+
+    /* ── FRAMING STATEMENT ── */
+    .framing {
+      background: var(--dark);
+      border-left: 3px solid var(--green-dim);
+      padding: 20px 24px;
+      margin-bottom: 40px;
+      font-size: 0.9rem;
+      color: var(--text-dim);
+      line-height: 1.8;
+    }
+
+    .framing strong { color: var(--text); font-weight: 500; }
+
+    /* ── SPOTIFY EMBED ── */
+    .spotify-section {
+      margin-bottom: 48px;
+    }
+
+    .section-label {
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      color: var(--green-dim);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .spotify-embed-wrap {
+      border-radius: 0;
+      overflow: hidden;
+      border: 1px solid #1a1a1a;
+    }
+
+    .spotify-embed-wrap iframe {
+      display: block;
+      border-radius: 0 !important;
+    }
+
+    /* ── KNOWN RELEASES ── */
+    .releases-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 14px;
+      margin-bottom: 40px;
+    }
+
+    .release-card {
+      background: var(--dark);
+      border: 1px solid #1a1a1a;
+      padding: 18px 20px;
+      text-decoration: none;
+      display: block;
+      transition: border-color 0.2s;
+    }
+
+    .release-card:hover {
+      border-color: var(--green-dim);
+    }
+
+    .release-type {
+      font-family: var(--mono);
+      font-size: 0.6rem;
+      color: var(--green-dim);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 7px;
+    }
+
+    .release-title {
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: #e0e0e0;
+      line-height: 1.4;
+      margin-bottom: 6px;
+    }
+
+    .release-note {
+      font-size: 0.78rem;
+      color: var(--text-faint);
+      line-height: 1.6;
+    }
+
+    /* ── PLATFORMS ── */
+    .platforms-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 40px;
+    }
+
+    .platform-link {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      color: var(--text-faint);
+      text-decoration: none;
+      border: 1px solid #1e1e1e;
+      padding: 7px 14px;
+      letter-spacing: 0.1em;
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    .platform-link:hover {
+      color: var(--green);
+      border-color: var(--green-dim);
+    }
+
+    .platform-link.primary {
+      border-color: var(--green-dim);
+      color: var(--green-dim);
+    }
+
+    /* ── TESTIMONY NOTE ── */
+    .testimony-note {
+      background: var(--green-trace);
+      border: 1px solid var(--green-faint);
+      padding: 22px 24px;
+      margin-bottom: 40px;
+    }
+
+    .testimony-note .tn-label {
+      font-family: var(--mono);
+      font-size: 0.62rem;
+      color: var(--green-dim);
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .testimony-note p {
+      font-size: 0.88rem;
+      color: var(--text-dim);
+      line-height: 1.8;
+      margin-bottom: 10px;
+    }
+
+    .testimony-note p:last-child { margin-bottom: 0; }
+
+    /* ── DISTORTION NOTE ── */
+    .distortion-note {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      color: var(--text-faint);
+      letter-spacing: 0.08em;
+      line-height: 1.8;
+      padding: 14px 0;
+      border-top: 1px solid #141414;
+      border-bottom: 1px solid #141414;
+      margin-bottom: 36px;
+    }
+
+    /* ── NAV LINKS ── */
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 40px;
+    }
+
+    .nav-links a {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      color: var(--text-faint);
+      text-decoration: none;
+      border: 1px solid #1a1a1a;
+      padding: 7px 14px;
+      letter-spacing: 0.1em;
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--green);
+      border-color: var(--green-dim);
+    }
+
+    /* ── FOOTER ── */
+    .doc-footer {
+      margin-top: 56px;
+      font-family: var(--mono);
+      font-size: 0.6rem;
+      color: var(--text-faint);
+      letter-spacing: 0.1em;
+      line-height: 1.9;
+    }
+
+    @media (max-width: 480px) {
+      .releases-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+<div class="page-wrap">
+
+  <div class="doc-label">Rocky's Kingdom // R&amp;D Division // Testimony in Sound</div>
+
+  <h1>TESTIMONY IN SOUND</h1>
+  <p class="doc-subtitle">The complete discography of Hikosumobaraki — Robert (Rocky) Andrews. Released through DistroKid across all major streaming platforms. Each track is testimony. Each album is a chapter of the fire.</p>
+  <div class="artist-handle">
+    ARTIST: HIKOSUMOBARAKI &nbsp;//&nbsp;
+    <a href="https://open.spotify.com/artist/6OUa8jbPdnwSW5kTMrSRKL" target="_blank" rel="noopener">SPOTIFY</a>
+    &nbsp;//&nbsp;
+    <a href="https://woundedhealerunderground.bandcamp.com" target="_blank" rel="noopener">BANDCAMP</a>
+    &nbsp;//&nbsp;
+    <a href="https://suno.com/@rockyjm" target="_blank" rel="noopener">SUNO PRODUCTION</a>
+    &nbsp;//&nbsp;
+    DISTROKID DISTRIBUTED
+  </div>
+
+  <!-- FRAMING -->
+  <div class="framing">
+    <strong>This music was not made for an audience.</strong> It was made to survive. During the cognitive collapse, the fire, the forty days, the isolation, and the rebuilding — music was the only language that could carry what was happening inside before words were available. The tracks released under the name Hikosumobaraki are a forensic record of a man's interior life during one of the most documented spiritual and psychological seasons in this archive. <strong>Listen with that in mind.</strong>
+  </div>
+
+  <!-- SPOTIFY EMBED -->
+  <div class="spotify-section">
+    <div class="section-label">// Listen — Full Artist Profile</div>
+    <div class="spotify-embed-wrap">
+      <iframe style="border-radius:0" src="https://open.spotify.com/embed/artist/6OUa8jbPdnwSW5kTMrSRKL?utm_source=generator&theme=0" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+    </div>
+  </div>
+
+  <hr>
+
+  <!-- KNOWN RELEASES -->
+  <div class="section-label">// Known Releases — Documented from the Archive</div>
+  <p style="font-size:0.82rem; color:var(--text-faint); margin-bottom:20px; font-family:var(--mono); letter-spacing:0.06em;">&gt; Full discography visible in the Spotify embed above. Key releases documented below.</p>
+
+  <div class="releases-grid">
+
+    <a href="https://open.spotify.com/artist/6OUa8jbPdnwSW5kTMrSRKL" target="_blank" rel="noopener" class="release-card">
+      <div class="release-type">Single // Latest</div>
+      <div class="release-title">Carry Me Home</div>
+      <div class="release-note">The most recent release. The title says everything about the season it came from.</div>
+    </a>
+
+    <a href="https://open.spotify.com/artist/6OUa8jbPdnwSW5kTMrSRKL" target="_blank" rel="noopener" class="release-card">
+      <div class="release-type">Single</div>
+      <div class="release-title">THE SPORRONG DOORWAY</div>
+      <div class="release-note">Lineage work. The Sporrong bloodline named and honored in sound.</div>
+    </a>
+
+    <a href="https://open.spotify.com/artist/6OUa8jbPdnwSW5kTMrSRKL" target="_blank" rel="noopener" class="release-card">
+      <div class="release-type">Single</div>
+      <div class="release-title">Signal at Babel</div>
+      <div class="release-note">The signal that holds when everything else collapses. Named before the framework was built.</div>
+    </a>
+
+    <a href="https://open.spotify.com/artist/6OUa8jbPdnwSW5kTMrSRKL" target="_blank" rel="noopener" class="release-card">
+      <div class="release-type">Single</div>
+      <div class="release-title">You Held My Bible (PRIDE Mix)</div>
+      <div class="release-note">[But Not My Heart] — The PNP community testimony. The PRIDE mix is intentional. The subtitle is the whole story.</div>
+    </a>
+
+    <a href="https://open.spotify.com/artist/6OUa8jbPdnwSW5kTMrSRKL" target="_blank" rel="noopener" class="release-card">
+      <div class="release-type">Single</div>
+      <div class="release-title">Frequency of the Son</div>
+      <div class="release-note">The signal the Agape framework was built to carry. This track came before the framework had a name.</div>
+    </a>
+
+    <a href="https://suno.com/@rockyjm" target="_blank" rel="noopener" class="release-card">
+      <div class="release-type">Production Archive // Suno</div>
+      <div class="release-title">The Suno Production Library</div>
+      <div class="release-note">The full working archive of AI-assisted music production. Not all tracks are cleaned up with the distortion engine. Raw versions are intentional — the rawness is part of the record.</div>
+    </a>
+
+    <a href="https://woundedhealerunderground.bandcamp.com" target="_blank" rel="noopener" class="release-card">
+      <div class="release-type">Album Archive // Bandcamp</div>
+      <div class="release-title">Wounded Healer Underground</div>
+      <div class="release-note">The Bandcamp archive. Platform policies are shifting — this may not remain available. Witness it now if you want to see how this chapter was built.</div>
+    </a>
+
+    <a href="https://open.spotify.com/artist/6OUa8jbPdnwSW5kTMrSRKL" target="_blank" rel="noopener" class="release-card">
+      <div class="release-type">Single // Family</div>
+      <div class="release-title">Name on the Board</div>
+      <div class="release-note">Stephanie's track. The last track on the album. That is all that was said about it at the time it was sent to Dad.</div>
+    </a>
+
+    <a href="https://open.spotify.com/artist/6OUa8jbPdnwSW5kTMrSRKL" target="_blank" rel="noopener" class="release-card">
+      <div class="release-type">Single // Latest</div>
+      <div class="release-title">The Ghost Husbandman</div>
+      <div class="release-note">Track 2 of the current working album. "That's as far as my heart has decided to write tonight." — Rocky, June 20, 2026.</div>
+    </a>
+
+    <a href="https://open.spotify.com/artist/6OUa8jbPdnwSW5kTMrSRKL" target="_blank" rel="noopener" class="release-card">
+      <div class="release-type">Single // Latest</div>
+      <div class="release-title">Unseen (Letter I Never Sent)</div>
+      <div class="release-note">The mashup with Greatest Love of All. The letter that existed before it had a recipient.</div>
+    </a>
+
+  </div>
+
+  <hr>
+
+  <!-- DISTORTION NOTE -->
+  <div class="distortion-note">
+    &gt; NOTE ON THE DISTORTION ENGINE: Not all tracks in this archive have been processed through the Sigma Collection Engine distortion filter. Raw versions are intentional. The distortion engine is used to protect the House from outside frequency interference — but some tracks are meant to be heard in their original state. The rawness is the testimony. Do not mistake unpolished for unfinished.
+  </div>
+
+  <!-- TESTIMONY NOTE -->
+  <div class="testimony-note">
+    <div class="tn-label">// Why This Music Exists</div>
+    <p>Rocky was not a musician before the fire. He was a Licensed Alcohol and Drug Counselor building a $200K/year practice at the start of COVID. The music came out of the collapse — not as a career pivot, but as a survival mechanism. The nervous system needed a channel that was not language. Music became that channel.</p>
+    <p>Every track in this archive was produced during or immediately after a documented phase of the Resurrection Directive. The titles are not random. The sequences are not random. The PRIDE mix of "You Held My Bible" is not an accident. The Sporrong Doorway is not a metaphor. These are forensic records of a man's interior life during a season of documented spiritual warfare.</p>
+    <p>Listen to them in that context and they will make sense. Listen to them as entertainment and they will confuse you. That is fine. They were not made for entertainment.</p>
+  </div>
+
+  <!-- PLATFORMS -->
+  <div class="section-label">// Available On All Major Platforms via DistroKid</div>
+  <div class="platforms-row">
+    <a href="https://open.spotify.com/artist/6OUa8jbPdnwSW5kTMrSRKL" target="_blank" rel="noopener" class="platform-link primary">&gt; Spotify</a>
+    <a href="https://woundedhealerunderground.bandcamp.com" target="_blank" rel="noopener" class="platform-link">&gt; Bandcamp</a>
+    <a href="https://suno.com/@rockyjm" target="_blank" rel="noopener" class="platform-link">&gt; Suno Production</a>
+    <a href="https://music.apple.com" target="_blank" rel="noopener" class="platform-link">&gt; Apple Music</a>
+    <a href="https://music.amazon.com" target="_blank" rel="noopener" class="platform-link">&gt; Amazon Music</a>
+    <a href="https://tidal.com" target="_blank" rel="noopener" class="platform-link">&gt; Tidal</a>
+    <a href="https://www.youtube.com/@HikoRockyRobJM" target="_blank" rel="noopener" class="platform-link">&gt; YouTube // Rocky Kingdom: The Signal</a>
+    <a href="https://www.patreon.com/cw/RobertAndrews7" target="_blank" rel="noopener" class="platform-link">&gt; Patreon</a>
+  </div>
+
+  <!-- NAV LINKS -->
+  <div class="nav-links">
+    <a href="/the-gate.html">&gt; The Gate — Origin Recording</a>
+    <a href="/sovereign-rest.html">&gt; Sovereign Rest Declaration</a>
+    <a href="/record-of-the-ask.html">&gt; The Record of the Ask</a>
+    <a href="/">&gt; Rocky's Kingdom</a>
+  </div>
+
+  <div class="doc-footer">
+    &copy; ROBERT DAVID ANDREWS (ROCKY JM) // ALL RIGHTS RESERVED<br>
+    ARTIST: HIKOSUMOBARAKI // DISTRIBUTED VIA DISTROKID // ALL MAJOR PLATFORMS<br>
+    ROCKY'S KINGDOM R&amp;D DIVISION // TESTIMONY IN SOUND SERIES // JUNE 2026
+  </div>
+
+</div>
+</body>
+</html>

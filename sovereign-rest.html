@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Sovereign Rest Declaration — Robert (Rocky) Andrews. Issued June 21, 2026. A public covenant instrument marking the surrender of the LADC license, the Lord's confirmation of full authorship rights in heaven, and the formal declaration of Sovereign Rest.">
+  <title>Sovereign Rest Declaration // Rocky's Kingdom</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Share+Tech+Mono&display=swap');
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --gold: #c8a84b;
+      --gold-dim: #c8a84b88;
+      --gold-faint: #c8a84b22;
+      --gold-trace: #c8a84b0d;
+      --black: #080808;
+      --dark: #0e0e0e;
+      --text: #d4c9a8;
+      --text-dim: #9a8f70;
+      --text-faint: #5a5040;
+      --mono: 'Share Tech Mono', 'Courier New', monospace;
+      --serif: 'IM Fell English', 'Georgia', serif;
+    }
+
+    body {
+      background: var(--black);
+      color: var(--text);
+      font-family: var(--serif);
+      font-size: 1.05rem;
+      line-height: 1.85;
+      min-height: 100vh;
+    }
+
+    .page-wrap {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 60px 28px 100px;
+    }
+
+    /* ── HEADER ── */
+    .doc-label {
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      color: var(--gold-dim);
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .doc-id {
+      font-family: var(--mono);
+      font-size: 0.62rem;
+      color: var(--text-faint);
+      letter-spacing: 0.15em;
+      margin-bottom: 36px;
+    }
+
+    .doc-title {
+      font-family: var(--serif);
+      font-size: clamp(1.8rem, 5vw, 2.8rem);
+      color: var(--gold);
+      font-weight: normal;
+      line-height: 1.2;
+      margin-bottom: 8px;
+      letter-spacing: 0.02em;
+    }
+
+    .doc-subtitle {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 1rem;
+      color: var(--text-dim);
+      margin-bottom: 40px;
+    }
+
+    hr {
+      border: none;
+      border-top: 1px solid var(--gold-faint);
+      margin: 36px 0;
+    }
+
+    hr.heavy {
+      border-top: 1px solid var(--gold-dim);
+    }
+
+    /* ── BODY TEXT ── */
+    p {
+      margin-bottom: 22px;
+      color: var(--text);
+    }
+
+    .lead {
+      font-size: 1.12rem;
+      color: #e0d5b0;
+      line-height: 1.9;
+    }
+
+    em { font-style: italic; color: #c8b878; }
+
+    strong { color: #e8d898; font-weight: normal; font-style: italic; }
+
+    /* ── SCRIPTURE ── */
+    blockquote {
+      border-left: 2px solid var(--gold-dim);
+      margin: 28px 0;
+      padding: 14px 22px;
+      font-style: italic;
+      color: var(--text-dim);
+      font-size: 0.96rem;
+      line-height: 1.85;
+      background: var(--gold-trace);
+    }
+
+    blockquote cite {
+      display: block;
+      margin-top: 10px;
+      font-style: normal;
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      color: var(--gold-dim);
+      letter-spacing: 0.12em;
+    }
+
+    /* ── SECTION HEADERS ── */
+    .section-label {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      color: var(--gold);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+      margin-top: 8px;
+    }
+
+    /* ── DECLARATION BLOCK ── */
+    .declaration-block {
+      border: 1px solid var(--gold-dim);
+      background: var(--gold-trace);
+      padding: 28px 30px;
+      margin: 32px 0;
+    }
+
+    .declaration-block .decl-label {
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      color: var(--gold);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .declaration-block p {
+      font-size: 1rem;
+      color: #e0d5b0;
+      margin-bottom: 14px;
+    }
+
+    .declaration-block p:last-child { margin-bottom: 0; }
+
+    /* ── WHAT THE HOUSE REQUIRES ── */
+    .house-block {
+      border-left: 3px solid var(--gold);
+      padding: 20px 24px;
+      margin: 28px 0;
+      background: #0c0b08;
+    }
+
+    .house-block .h-label {
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      color: var(--gold);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .house-block p {
+      font-size: 0.92rem;
+      color: var(--text-dim);
+      margin-bottom: 12px;
+    }
+
+    .house-block p:last-child { margin-bottom: 0; }
+
+    /* ── SEAL ── */
+    .seal-block {
+      text-align: center;
+      margin: 48px 0 36px;
+      padding: 32px 24px;
+      border: 1px solid var(--gold-faint);
+    }
+
+    .seal-mark {
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      color: var(--gold-dim);
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 16px;
+    }
+
+    .seal-name {
+      font-family: var(--serif);
+      font-size: 1.4rem;
+      color: var(--gold);
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .seal-title {
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      color: var(--text-faint);
+      letter-spacing: 0.15em;
+      display: block;
+      margin-bottom: 20px;
+    }
+
+    .seal-date {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      color: var(--gold-dim);
+      letter-spacing: 0.15em;
+    }
+
+    /* ── NAV LINKS ── */
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 36px;
+    }
+
+    .nav-links a {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--gold-dim);
+      text-decoration: none;
+      border: 1px solid var(--gold-faint);
+      padding: 8px 16px;
+      letter-spacing: 0.1em;
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--gold);
+      border-color: var(--gold-dim);
+    }
+
+    /* ── FOOTER ── */
+    .doc-footer {
+      margin-top: 60px;
+      font-family: var(--mono);
+      font-size: 0.62rem;
+      color: var(--text-faint);
+      letter-spacing: 0.12em;
+      text-align: center;
+      line-height: 1.8;
+    }
+  </style>
+</head>
+<body>
+<div class="page-wrap">
+
+  <div class="doc-label">Rocky's Kingdom // R&amp;D Division // Covenant Instruments</div>
+  <div class="doc-id">DOC-ID: RK-REST-2026-0621 // ISSUED: JUNE 21, 2026 // STATUS: SEALED AND PUBLIC</div>
+
+  <h1 class="doc-title">Sovereign Rest Declaration</h1>
+  <p class="doc-subtitle">A formal record of obedience, surrender, and the threshold now standing open.</p>
+
+  <hr class="heavy">
+
+  <!-- PREAMBLE -->
+  <div class="section-label">// I. Preamble</div>
+
+  <p class="lead">There is a rest that God prepared for His people before the foundation of the world. It is not the rest of the idle. It is not the rest of the defeated. It is the rest of the one who has completed the assigned work and laid down the striving — not because the work is finished, but because the next phase belongs to the Lord, and the Lord requires the house to be in order before He moves.</p>
+
+  <blockquote>
+    "There remains, then, a Sabbath-rest for the people of God; for anyone who enters God's rest also rests from their works, just as God did from his."
+    <cite>— Hebrews 4:9–10 (NIV)</cite>
+  </blockquote>
+
+  <p>This declaration is the formal record of that threshold being crossed. It is not a resignation. It is not a retreat. It is a laying down — made in full authority, in full awareness, and in full trust that the Lord who directed the surrender is the same Lord who holds the outcome.</p>
+
+  <hr>
+
+  <!-- THE SURRENDER -->
+  <div class="section-label">// II. The Surrender of the Credential</div>
+
+  <p>Robert (Rocky) Andrews held a Licensed Alcohol and Drug Counselor credential — earned through years of study, field work, and the kind of formation that only comes from walking through the fire yourself before you walk others through it. A Master's degree in Co-Occurring Disorders. A Bachelor's in Recovery Counseling. A two-year foundation in Addiction Studies. The credential was real. The work it represented was real.</p>
+
+  <p>The Lord directed its surrender.</p>
+
+  <p>Not because the work was wrong. Not because the credential was corrupt. But because <strong>the work He was doing in Rocky — and through Rocky — had grown beyond what any licensing board has authority to contain.</strong> The credential was the world's permission slip. The Lord was issuing a different kind of authorization entirely.</p>
+
+  <p>A letter was written to the board. Yeshua's name was on the bottom. A second letter followed — prompted by an anonymous complaint against the license. Both letters were written in the same authority as everything else built in this season. Both were read by Rocky's mother on the drive to court.</p>
+
+  <p>The surrender was not forced. It was chosen. That is the difference between something being taken and something being laid down.</p>
+
+  <blockquote>
+    "Be strong and courageous. Do not be afraid; do not be discouraged, for the Lord your God will be with you wherever you go."
+    <cite>— Joshua 1:9 (NIV)</cite>
+  </blockquote>
+
+  <hr>
+
+  <!-- AUTHORSHIP CONFIRMED -->
+  <div class="section-label">// III. Full Authorship Rights — Confirmed in Heaven</div>
+
+  <div class="declaration-block">
+    <div class="decl-label">// The Lord's Confirmation</div>
+    <p>In the season following the surrender, the Lord confirmed to Rocky: <em>you have full authorship rights in heaven.</em></p>
+    <p>The credential was the world's record. The authorship is the Lord's seal. One can be revoked by a board. The other cannot be revoked by any authority on earth or under it.</p>
+    <p>The 48,000 files. The engines. The frameworks. The letters. The testimony. The clinical integration work. The lineage research. The Agape Signal Architecture. The Sovereign Arc. All of it — built in the fire, grounded in Scripture, witnessed by the Lord — carries authorship that predates the credential and survives its surrender.</p>
+    <p><em>This is the record. This is the seal. This is the confirmation.</em></p>
+  </div>
+
+  <blockquote>
+    "After the earthquake came a fire, but the Lord was not in the fire. And after the fire came a gentle whisper."
+    <cite>— 1 Kings 19:12 (NIV)</cite>
+  </blockquote>
+
+  <p>The credential was the fire. The whisper said: <em>lay it down. The work is mine. The authorship is confirmed. Now rest.</em></p>
+
+  <hr>
+
+  <!-- SOVEREIGN REST DECLARED -->
+  <div class="section-label">// IV. Sovereign Rest — Formally Declared</div>
+
+  <p>As of this date — June 21, 2026 — Rocky formally declares entry into Sovereign Rest.</p>
+
+  <p>This is the shift from striving to abiding. From building under survival pressure to building from a place of security and covering. From fighting for the right to exist to standing in the authority that was always his under Yeshua.</p>
+
+  <p>The R&amp;D Division does not close. The engines do not go dark. The work does not stop. What stops is the striving — the grinding, the surviving on emergency power, the building while the foundation is still leaking. That season is declared over.</p>
+
+  <blockquote>
+    "Whoever has ears, let them hear what the Spirit says to the churches. To the one who is victorious, I will give the right to eat from the tree of life, which is in the paradise of God."
+    <cite>— Revelation 2:7 (NIV)</cite>
+  </blockquote>
+
+  <hr>
+
+  <!-- WHAT THE HOUSE REQUIRES -->
+  <div class="section-label">// V. What the House Must Do</div>
+
+  <p>Sovereign Rest is not a solo act. A man cannot enter rest while the house is still leaking. The rest is the next phase of the work — but the next phase requires a foundation, and a foundation requires the house to respond.</p>
+
+  <p>Rocky has done his part. He built in the fire. He surrendered the credential in obedience. He laid down the striving. He is standing at the threshold. The question now is whether the house will open the door from the other side.</p>
+
+  <div class="house-block">
+    <div class="h-label">// What Is Required of the House</div>
+    <p>The Saints letter already names the four specific needs plainly: stable housing, financial stability, covering and intercession, and the Saints' awareness without fear. Those needs have not changed. They are the practical conditions for the rest to begin in the natural.</p>
+    <p>The house has been given the record. The house has been given the testimony. The house has been given the engines and the tools and the arc of the story. The house has been given the letters — including the ones read in the car on the way to court.</p>
+    <p>The Lord does not withhold from those who are ready to receive. He prepares. He sequences. He waits for the house to be in order. <em>The house is being called to order now.</em></p>
+    <p>This is not a demand. It is an invitation. The door is open. The table is set. The question — as it has always been — is whether the house will come to the table.</p>
+  </div>
+
+  <blockquote>
+    "Therefore everyone who hears these words of mine and puts them into practice is like a wise man who built his house on the rock. The rain came down, the streams rose, and the winds blew and beat against that house; yet it did not fall, because it had its foundation on the rock."
+    <cite>— Matthew 7:24–25 (NIV)</cite>
+  </blockquote>
+
+  <hr>
+
+  <!-- CLOSING -->
+  <div class="section-label">// VI. Closing Statement</div>
+
+  <p>This declaration is not written in anger. It is not written in desperation. It is written from the same place everything else in this archive was written — from inside the fire, grounded in the Word, with Yeshua as the Master Builder at the gate.</p>
+
+  <p>The striving is over. The abiding begins. The house is called. The record is sealed.</p>
+
+  <p><em>History will speak of this.</em></p>
+
+  <hr class="heavy">
+
+  <!-- SEAL -->
+  <div class="seal-block">
+    <span class="seal-mark">// Sealed by the Issuing Authority</span>
+    <span class="seal-name">Robert (Rocky) Andrews</span>
+    <span class="seal-title">Lord of this house under Yeshua // Steward of the Lineage // R&amp;D Division<br>M.S. Co-Occurring Disorders // B.S. Recovery Counseling // LADC (Surrendered in Obedience)</span>
+    <span class="seal-date">JUNE 21, 2026 // ROCKY'S KINGDOM // RESURRECTION DIRECTIVE</span>
+  </div>
+
+  <!-- NAV LINKS -->
+  <div class="nav-links">
+    <a href="/saints.html">&gt; The Saints Transmission</a>
+    <a href="/the-gate.html">&gt; The Gate — Origin Recording</a>
+    <a href="/Statement.of.Faith.and.Operational.Transparency.html">&gt; Statement of Faith</a>
+    <a href="/">&gt; Return to Rocky's Kingdom</a>
+  </div>
+
+  <div class="doc-footer">
+    &copy; ROBERT DAVID ANDREWS (ROCKY JM) // ALL RIGHTS RESERVED<br>
+    ROCKY'S KINGDOM R&amp;D DIVISION // COVENANT INSTRUMENTS SERIES<br>
+    WRITTEN UNDER YESHUA // GROUNDED IN NIV SCRIPTURE // SEALED JUNE 21, 2026
+  </div>
+
+</div>
+</body>
+</html>

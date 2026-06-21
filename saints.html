@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>SECURE TRANSMISSION // ROCKY'S KINGDOM</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap');
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #0a0a0a;
+      color: #00ff41;
+      font-family: 'Share Tech Mono', 'Courier New', monospace;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 40px 20px;
+    }
+
+    .terminal-window {
+      width: 100%;
+      max-width: 780px;
+      border: 1px solid #00ff41;
+      border-radius: 4px;
+      box-shadow: 0 0 24px rgba(0,255,65,0.18), 0 0 2px rgba(0,255,65,0.5);
+      overflow: hidden;
+    }
+
+    .terminal-titlebar {
+      background: #111;
+      border-bottom: 1px solid #00ff41;
+      padding: 8px 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      color: #00ff41cc;
+    }
+
+    .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+    .dot-r { background: #ff5f57; }
+    .dot-y { background: #febc2e; }
+    .dot-g { background: #28c840; }
+
+    .terminal-body {
+      background: #0a0a0a;
+      padding: 28px 32px 36px;
+    }
+
+    .prompt-line {
+      color: #00ff41;
+      font-size: 0.82rem;
+      line-height: 1.7;
+      margin-bottom: 4px;
+    }
+
+    .blink {
+      animation: blink 1.1s step-end infinite;
+    }
+    @keyframes blink { 50% { opacity: 0; } }
+
+    .section-divider {
+      border: none;
+      border-top: 1px solid #00ff4133;
+      margin: 22px 0;
+    }
+
+    .fun-fact-box {
+      border: 1px solid #00ff4155;
+      border-radius: 3px;
+      padding: 18px 22px;
+      margin: 24px 0;
+      background: #0d1a0d;
+    }
+
+    .fun-fact-box .label {
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      color: #00ff4188;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+    }
+
+    .fun-fact-box p {
+      font-size: 0.8rem;
+      line-height: 1.75;
+      color: #a8ffb8;
+      margin-bottom: 10px;
+    }
+
+    .fun-fact-box p:last-child { margin-bottom: 0; }
+
+    .scripture {
+      color: #7fffb0;
+      font-style: italic;
+      border-left: 2px solid #00ff4166;
+      padding-left: 12px;
+      margin: 10px 0;
+      font-size: 0.79rem;
+      line-height: 1.7;
+    }
+
+    .warning-box {
+      border: 1px solid #ff9900aa;
+      border-radius: 3px;
+      padding: 14px 20px;
+      margin: 20px 0;
+      background: #1a1100;
+      color: #ffcc66;
+      font-size: 0.78rem;
+      line-height: 1.75;
+    }
+
+    .warning-box .label {
+      color: #ff9900;
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      margin-bottom: 8px;
+    }
+
+    .password-form {
+      margin-top: 28px;
+    }
+
+    .password-form label {
+      display: block;
+      font-size: 0.82rem;
+      color: #00ff41cc;
+      margin-bottom: 10px;
+      letter-spacing: 0.08em;
+    }
+
+    .input-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .input-row span {
+      color: #00ff41;
+      font-size: 0.9rem;
+      white-space: nowrap;
+    }
+
+    .password-form input[type="password"] {
+      background: #0a0a0a;
+      border: 1px solid #00ff41;
+      color: #00ff41;
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.9rem;
+      padding: 8px 14px;
+      outline: none;
+      border-radius: 2px;
+      width: 220px;
+      letter-spacing: 0.15em;
+    }
+
+    .password-form input[type="password"]::placeholder {
+      color: #00ff4144;
+    }
+
+    .password-form input[type="password"]:focus {
+      box-shadow: 0 0 8px rgba(0,255,65,0.35);
+    }
+
+    .password-form button {
+      background: transparent;
+      border: 1px solid #00ff41;
+      color: #00ff41;
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.82rem;
+      padding: 8px 20px;
+      cursor: pointer;
+      border-radius: 2px;
+      letter-spacing: 0.12em;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .password-form button:hover {
+      background: #00ff41;
+      color: #0a0a0a;
+    }
+
+    .error-msg {
+      color: #ff4444;
+      font-size: 0.78rem;
+      margin-top: 10px;
+      display: none;
+    }
+
+    .footer-line {
+      margin-top: 32px;
+      font-size: 0.68rem;
+      color: #00ff4144;
+      letter-spacing: 0.15em;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+<div class="terminal-window">
+  <div class="terminal-titlebar">
+    <span class="dot dot-r"></span>
+    <span class="dot dot-y"></span>
+    <span class="dot dot-g"></span>
+    &nbsp;&nbsp;ROCKY'S KINGDOM // SECURE TRANSMISSION // R&amp;D DIVISION
+  </div>
+  <div class="terminal-body">
+
+    <div class="prompt-line">&gt; INITIALIZING SECURE CHANNEL...</div>
+    <div class="prompt-line">&gt; RECIPIENT: MOM / AUNT PENNY / ARMY OF THE SAINTS</div>
+    <div class="prompt-line">&gt; CLASSIFICATION: FAMILY — GENERATIONAL ASSIGNMENT</div>
+    <div class="prompt-line">&gt; STATUS: <span style="color:#ffcc00;">AWAITING AUTHENTICATION</span> <span class="blink">_</span></div>
+
+    <hr class="section-divider">
+
+    <div class="fun-fact-box">
+      <div class="label">// FUN FACT: WHY THIS DELIVERY METHOD</div>
+      <p>
+        You are looking at a terminal-style interface — the same visual language used by engineers, researchers, and intelligence analysts when they need to communicate with precision and reduce noise. The green-on-black format is not decoration. It is a signal: <em>this message requires your full, deliberate attention.</em>
+      </p>
+      <p>
+        Science tells us that the human brain processes visual contrast and pattern differently depending on emotional state. When a person is anxious, confused, or under spiritual pressure, familiar formats (a normal email, a text message) can be misread, skimmed, or dismissed by the threat-detection system before the content registers. A break in visual pattern forces the brain to slow down and re-engage. This is the same reason God often spoke through unusual means — a burning bush, a still small voice, a dream — not because He lacked other options, but because the signal had to cut through the noise.
+      </p>
+      <div class="scripture">
+        "After the earthquake came a fire, but the Lord was not in the fire. And after the fire came a gentle whisper."<br>
+        — 1 Kings 19:12 (NIV)
+      </div>
+      <p>
+        The password gate below is a layer of intentional friction. It asks you to make a deliberate choice to enter. It is not about keeping secrets from you — it is about ensuring that when you read what is inside, you are present, you chose to be here, and you are not reading it by accident or under pressure from someone else in the room.
+      </p>
+      <div class="scripture">
+        "The one who has an ear, let them hear what the Spirit says."<br>
+        — Revelation 2:7 (NIV)
+      </div>
+    </div>
+
+    <div class="warning-box">
+      <div class="label">// HONEST SECURITY NOTICE — READ THIS</div>
+      This password gate is built on a free hosting platform called Neocities. It uses JavaScript — meaning a technically skilled person who inspects the page source code <em>could</em> find the protected page's address without entering the password. This is not a bank-level security system. It is a lock on a screen door, not a vault.
+      <br><br>
+      Rocky is being transparent about this on purpose. <strong>The fact that this is the most secure option currently available to him is itself part of the message.</strong> He does not have the resources, the stable housing, or the technical infrastructure to do better right now. This page is a live demonstration of the need he is writing about. The house is leaking — and this is what leaking looks like in the natural.
+      <br><br>
+      If you are reading this and you have the ability to help him build something more secure, that is the call to action.
+      <div class="scripture" style="margin-top:12px;">
+        "The weapons we fight with are not the weapons of the world. On the contrary, they have divine power to demolish strongholds."<br>
+        — 2 Corinthians 10:4 (NIV)
+      </div>
+    </div>
+
+    <hr class="section-divider">
+
+    <div class="prompt-line">&gt; ENTER FAMILY ACCESS CODE TO PROCEED:</div>
+    <div class="prompt-line" style="color:#00ff4188; font-size:0.76rem;">&gt; (The password is a word this family knows. If you are unsure, ask Rocky directly.)</div>
+
+    <div class="password-form">
+      <div class="input-row">
+        <span>root@saints:~$</span>
+        <input type="password" id="pw" name="password" placeholder="enter access code" autocomplete="off" />
+        <button onclick="checkPassword()">ENTER &rarr;</button>
+      </div>
+      <div class="error-msg" id="err">&gt; ACCESS DENIED. Wrong code. Try again or contact Rocky directly.</div>
+    </div>
+
+    <div class="footer-line">
+      ROCKY'S KINGDOM // R&amp;D DIVISION // &copy; ROBERT DAVID ANDREWS (ROCKY JM) // ALL RIGHTS RESERVED
+    </div>
+
+  </div>
+</div>
+
+<script>
+  function checkPassword() {
+    var pw = document.getElementById('pw').value.trim().toLowerCase();
+    var err = document.getElementById('err');
+    // Single clean password — redirects to a fixed filename
+    if (pw === 'basslake' || pw === 'basstlake' || pw === 'bass lake') {
+      window.location.href = '/saints-open.html';
+    } else if (pw.length > 0) {
+      err.style.display = 'block';
+      document.getElementById('pw').value = '';
+      document.getElementById('pw').focus();
+    }
+  }
+  document.getElementById('pw').addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') checkPassword();
+  });
+</script>
+
+</body>
+</html>

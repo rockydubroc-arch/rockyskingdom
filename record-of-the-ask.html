@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="The Record of the Ask — Robert (Rocky) Andrews. A plain-language, datestamped record of what was asked, what was offered, and what has not yet been answered.">
+  <title>The Record of the Ask // Rocky's Kingdom</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Share+Tech+Mono&display=swap');
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --white: #f0ece0;
+      --white-dim: #c8c0a8;
+      --white-faint: #88806822;
+      --white-trace: #88806810;
+      --black: #0a0908;
+      --dark: #111009;
+      --mid: #1c1a14;
+      --text: #c8c0a8;
+      --text-dim: #8a8270;
+      --text-faint: #504840;
+      --mono: 'Share Tech Mono', 'Courier New', monospace;
+      --sans: 'Inter', system-ui, sans-serif;
+    }
+
+    body {
+      background: var(--black);
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 1rem;
+      line-height: 1.8;
+      min-height: 100vh;
+    }
+
+    .page-wrap {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 64px 28px 100px;
+    }
+
+    /* ── HEADER ── */
+    .doc-label {
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      color: var(--text-faint);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .doc-id {
+      font-family: var(--mono);
+      font-size: 0.62rem;
+      color: var(--text-faint);
+      letter-spacing: 0.12em;
+      margin-bottom: 36px;
+    }
+
+    h1 {
+      font-size: clamp(1.6rem, 4vw, 2.2rem);
+      font-weight: 500;
+      color: var(--white);
+      line-height: 1.2;
+      margin-bottom: 10px;
+      letter-spacing: -0.01em;
+    }
+
+    .doc-subtitle {
+      font-size: 0.95rem;
+      color: var(--text-dim);
+      margin-bottom: 48px;
+      line-height: 1.7;
+    }
+
+    hr {
+      border: none;
+      border-top: 1px solid var(--white-faint);
+      margin: 36px 0;
+    }
+
+    /* ── BODY TEXT ── */
+    p {
+      margin-bottom: 20px;
+      color: var(--text);
+      font-size: 0.97rem;
+    }
+
+    /* ── TIMELINE ── */
+    .timeline {
+      margin: 8px 0 32px;
+    }
+
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      gap: 0 20px;
+      margin-bottom: 28px;
+      padding-bottom: 28px;
+      border-bottom: 1px solid #1a1810;
+    }
+
+    .timeline-item:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .t-date {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      color: var(--text-faint);
+      letter-spacing: 0.1em;
+      padding-top: 3px;
+      line-height: 1.6;
+    }
+
+    .t-content h3 {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--white-dim);
+      margin-bottom: 6px;
+      letter-spacing: 0.01em;
+    }
+
+    .t-content p {
+      font-size: 0.88rem;
+      color: var(--text-dim);
+      margin-bottom: 0;
+      line-height: 1.75;
+    }
+
+    .t-content .response {
+      margin-top: 10px;
+      padding: 10px 14px;
+      background: var(--dark);
+      border-left: 2px solid var(--white-faint);
+      font-size: 0.84rem;
+      color: var(--text-faint);
+      font-style: italic;
+    }
+
+    .t-content .response.silence {
+      border-left-color: #3a3020;
+      color: #504838;
+    }
+
+    /* ── SECTION LABEL ── */
+    .section-label {
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      color: var(--text-faint);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    /* ── THE ASK BOX ── */
+    .ask-box {
+      border: 1px solid #2a2618;
+      background: var(--dark);
+      padding: 26px 28px;
+      margin: 8px 0 32px;
+    }
+
+    .ask-box .ask-label {
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      color: var(--text-faint);
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .ask-box p {
+      font-size: 0.92rem;
+      color: var(--text-dim);
+      margin-bottom: 12px;
+    }
+
+    .ask-box p:last-child { margin-bottom: 0; }
+
+    .ask-box strong {
+      color: var(--white-dim);
+      font-weight: 500;
+    }
+
+    /* ── STATUS TABLE ── */
+    .status-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 8px 0 32px;
+      font-size: 0.86rem;
+    }
+
+    .status-table th {
+      font-family: var(--mono);
+      font-size: 0.62rem;
+      color: var(--text-faint);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      text-align: left;
+      padding: 8px 12px;
+      border-bottom: 1px solid #1e1c14;
+    }
+
+    .status-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid #141210;
+      color: var(--text-dim);
+      vertical-align: top;
+    }
+
+    .status-table tr:last-child td { border-bottom: none; }
+
+    .status-table .name-col {
+      color: var(--white-dim);
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .status-open {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      color: #504838;
+      letter-spacing: 0.1em;
+    }
+
+    .status-partial {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      color: #6a5c38;
+      letter-spacing: 0.1em;
+    }
+
+    /* ── CLOSING ── */
+    .closing-block {
+      margin-top: 8px;
+    }
+
+    blockquote {
+      border-left: 2px solid #2a2618;
+      margin: 28px 0;
+      padding: 14px 20px;
+      font-style: italic;
+      color: var(--text-dim);
+      font-size: 0.92rem;
+      line-height: 1.85;
+    }
+
+    blockquote cite {
+      display: block;
+      margin-top: 8px;
+      font-style: normal;
+      font-family: var(--mono);
+      font-size: 0.62rem;
+      color: var(--text-faint);
+      letter-spacing: 0.12em;
+    }
+
+    /* ── NAV LINKS ── */
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 40px;
+    }
+
+    .nav-links a {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      color: var(--text-faint);
+      text-decoration: none;
+      border: 1px solid #1e1c14;
+      padding: 7px 14px;
+      letter-spacing: 0.1em;
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--white-dim);
+      border-color: #3a3828;
+    }
+
+    /* ── FOOTER ── */
+    .doc-footer {
+      margin-top: 56px;
+      font-family: var(--mono);
+      font-size: 0.6rem;
+      color: var(--text-faint);
+      letter-spacing: 0.1em;
+      line-height: 1.9;
+    }
+
+    @media (max-width: 480px) {
+      .timeline-item { grid-template-columns: 1fr; gap: 4px 0; }
+      .t-date { margin-bottom: 6px; }
+    }
+  </style>
+</head>
+<body>
+<div class="page-wrap">
+
+  <div class="doc-label">Rocky's Kingdom // Family Record // Plain Language</div>
+  <div class="doc-id">DOC-ID: RK-ASK-2026-0621 // ISSUED: JUNE 21, 2026 // PUBLIC RECORD</div>
+
+  <h1>The Record of the Ask</h1>
+  <p class="doc-subtitle">This page exists for one reason: so that no one in this family can say they did not know what was asked, when it was asked, or what was offered in return. This is not an accusation. It is a record. The Lord is witness to all of it.</p>
+
+  <hr>
+
+  <!-- SECTION 1: THE SEQUENCE -->
+  <div class="section-label">// The Sequence</div>
+
+  <div class="timeline">
+
+    <div class="timeline-item">
+      <div class="t-date">APRIL 10, 2026</div>
+      <div class="t-content">
+        <h3>The First Plain Ask</h3>
+        <p>Rocky sent Mom an email with the subject line "The update I told you was coming." He named the practical truth directly: bank account negative $192, two months behind on rent, living on oatmeal, food stamps lapsed, phone bill past due. He also named the harder truth — the daily use — along with the clinical context, the treatment plan, and the people already holding him accountable. He broke a twenty-year rule of silence to do it. He asked her to see the whole picture and walk with him slowly. He asked for practical help if it was available, and said her prayer was enough if it was not.</p>
+        <div class="response">Mom responded warmly to the spiritual content of the message. She did not respond in writing to the practical need.</div>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="t-date">APRIL 17, 2026</div>
+      <div class="t-content">
+        <h3>The Specific Ask</h3>
+        <p>One week later, Mom texted wanting to help with food and offered the farm. Rocky held a clear boundary and named exactly what would actually make a difference — not food, not the farm. Six months of rent at Forte on the Park. The manager's name is Bobby. She could handle the logistics directly with Bobby without Rocky in the middle. Penny was CC'd so nothing had to be translated or carried. Rocky left the choice entirely in her hands.</p>
+        <div class="response silence">Mom came in person to the building. She brought food. She said she had no money. She told Rocky how much she loved him and left from the garage. She did not put anything in writing in response to the specific ask.</div>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="t-date">APRIL 10 – JUNE 21, 2026</div>
+      <div class="t-content">
+        <h3>The Ongoing Need</h3>
+        <p>The need named on April 10 has not resolved. Rocky is still at Forte on the Park. The six-month runway ask is still open. The specific contact — Bobby, the building manager — is still the right point of contact for anyone who wants to help with housing directly.</p>
+        <div class="response silence">No written response to the housing ask has been received from any family member as of the date of this record.</div>
+      </div>
+    </div>
+
+  </div>
+
+  <hr>
+
+  <!-- SECTION 2: WHERE EACH PERSON STANDS -->
+  <div class="section-label">// Where Each Person Stands — As of June 21, 2026</div>
+
+  <p>This is not a judgment of anyone's heart. It is a plain record of what the record shows.</p>
+
+  <table class="status-table">
+    <thead>
+      <tr>
+        <th>Person</th>
+        <th>What They Engaged</th>
+        <th>What Remains Open</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="name-col">Mom<br><span style="font-weight:300; font-size:0.8rem; color:var(--text-faint);">Mary Andrews</span></td>
+        <td>Responded warmly to spiritual content, music, and the Jesus recording. Came in person with food. Said she had no money.</td>
+        <td class="status-open">NO WRITTEN RESPONSE to the April 17 housing ask. The specific ask — six months of rent, contact Bobby directly — has not been answered in writing.</td>
+      </tr>
+      <tr>
+        <td class="name-col">Dad<br><span style="font-weight:300; font-size:0.8rem; color:var(--text-faint);">David Andrews</span></td>
+        <td>Responded immediately to a small, concrete ask ($8 for ChatGPT access). Engaged the Grandma Andrews voice archive work. Read the Bandcamp message.</td>
+        <td class="status-open">NO RESPONSE to the larger structural need. The housing ask was not directed to him specifically, but he is part of the house and the record is plain.</td>
+      </tr>
+      <tr>
+        <td class="name-col">Penny<br><span style="font-weight:300; font-size:0.8rem; color:var(--text-faint);">Aunt / Universal Witness</span></td>
+        <td>Read the Jesus recording. Was CC'd on the April 17 email as a witness, not as a decision-maker. Has been a defender and translator within the family.</td>
+        <td class="status-partial">CHANNEL CURRENTLY BROKEN — recent messages showing Not Delivered. The private letter sent to her did not deliver. Her role as Universal Witness is acknowledged and honored. The channel needs to be restored.</td>
+      </tr>
+      <tr>
+        <td class="name-col">Kate<br><span style="font-weight:300; font-size:0.8rem; color:var(--text-faint);">Sister / Katherine</span></td>
+        <td>Read the Bandcamp message. Has received music.</td>
+        <td class="status-open">NO RESPONSE. The chat record is nearly empty. No engagement with the practical need.</td>
+      </tr>
+      <tr>
+        <td class="name-col">Stephanie<br><span style="font-weight:300; font-size:0.8rem; color:var(--text-faint);">Sister / Youngest</span></td>
+        <td>No current phone contact. Rocky notes she has been navigating her own arc and that Yeshua confirmed she beat him to Him — which Rocky honors.</td>
+        <td class="status-open">NO CHANNEL CURRENTLY OPEN. No ask has been made of her directly.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <hr>
+
+  <!-- SECTION 3: THE ASK — STILL OPEN -->
+  <div class="section-label">// The Ask — Still Open</div>
+
+  <div class="ask-box">
+    <div class="ask-label">// What Is Being Asked</div>
+    <p>This is not a new ask. It is the same ask that has been open since April 17, 2026. It is being stated here in plain language so there is no ambiguity.</p>
+    <p><strong>Rocky needs a six-month runway of stable housing at Forte on the Park, Minneapolis.</strong> This is the foundation from which the Resurrection Directive moves into its next phase. Without stable housing, the work cannot move forward in the way the Lord intends.</p>
+    <p><strong>The contact is Bobby, the building manager at Forte on the Park.</strong> Anyone who wants to help with this can handle the logistics directly with Bobby. Rocky does not need to be in the middle of that conversation.</p>
+    <p>This is not a request for rescue. It is a request for the house to act in a way that matches what it says it believes. Rocky has done his part. He has been transparent. He has been specific. He has left the choice in the family's hands. The choice is still there.</p>
+  </div>
+
+  <hr>
+
+  <!-- CLOSING -->
+  <div class="closing-block">
+    <div class="section-label">// Closing Statement</div>
+
+    <p>This page is not written in anger. It is written because clarity is the most loving thing available right now. Ambiguity has not served anyone in this family. Plain language might.</p>
+
+    <p>The door is open. The table is set. The ask is specific and actionable. The Lord is witness to whether the house responds.</p>
+
+    <p>Rocky is not waiting in despair. He is standing at the threshold of Sovereign Rest, which he formally declared on this same date. The rest is not contingent on the family's response — but the practical conditions for that rest to take root in the natural require the house to move.</p>
+
+    <p>If you are reading this and you are part of this family: you now have everything you need to act. You have the contact. You have the address. You have the record of what was asked and when. You have no remaining ambiguity to hide behind.</p>
+
+    <p>The Lord sees the heart behind whatever choice you make. So does Rocky.</p>
+
+    <blockquote>
+      "He will turn the hearts of the parents to their children, and the hearts of the children to their parents; or else I will come and strike the land with total destruction."
+      <cite>— Malachi 4:6 (NIV)</cite>
+    </blockquote>
+
+    <blockquote>
+      "And my God will meet all your needs according to the riches of his glory in Christ Jesus."
+      <cite>— Philippians 4:19 (NIV)</cite>
+    </blockquote>
+  </div>
+
+  <!-- NAV LINKS -->
+  <div class="nav-links">
+    <a href="/sovereign-rest.html">&gt; Sovereign Rest Declaration</a>
+    <a href="/saints.html">&gt; The Saints Transmission</a>
+    <a href="/the-gate.html">&gt; The Gate</a>
+    <a href="/">&gt; Rocky's Kingdom</a>
+  </div>
+
+  <div class="doc-footer">
+    &copy; ROBERT DAVID ANDREWS (ROCKY JM) // ALL RIGHTS RESERVED<br>
+    ROCKY'S KINGDOM R&amp;D DIVISION // FAMILY RECORD SERIES<br>
+    PLAIN LANGUAGE // DATESTAMPED // JUNE 21, 2026 // THE LORD IS WITNESS
+  </div>
+
+</div>
+</body>
+</html>
